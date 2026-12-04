@@ -9,6 +9,12 @@ characters, not only whitespace. The forecast is fixed, so every
 run writes byte-identical output: no randomness, no clock, no
 network, pure Python 3.13 standard library.
 
+Data behind the call (CoinGecko, checked 2026-12-04 ~10:08 WIB):
+BTC $52,373, down 11.7% in 24 hours after falling from about
+$59,600 to $52,400 in a day. The call prices a relief bounce
+toward $54,200, inside the $54,000-$55,000 zone, with the risk
+named: a daily close below $51,000 opens $49,500.
+
 How it works: FORECAST holds the call. validate() checks it
 against the gate - 1 to 280 characters, not blank, no line breaks.
 destination() picks the output directory from MAKEFUN_OUTPUT_DIR
@@ -43,6 +49,8 @@ def validate(text):
         raise ValueError(
             "forecast is %d chars, over the %d limit" % (len(text), LIMIT)
         )
+    if "$" not in text or not any(c.isdigit() for c in text):
+        raise ValueError("forecast must name a specific dollar price")
     text.encode("utf-8")
     return text
 
